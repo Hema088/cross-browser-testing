@@ -1,0 +1,14 @@
+services:
+  playwright-tests:
+    build: .
+    container_name: cross-browser-testing
+
+    init: true
+    ipc: host
+
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./test-results:/app/test-results
+      - ./reports:/app/reports
+
+    command: npx playwright test

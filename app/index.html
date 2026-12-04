@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelTest - UI Regression Demo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .search-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            max-width: 450px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .card h2 {
+            color: #2563eb;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #message {
+            margin-top: 25px;
+            padding: 15px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>TravelTest</h1>
+    <p>Automated UI Regression Testing Demo</p>
+</header>
+
+<main>
+
+    <section class="search-box">
+        <h2>Explore Destinations</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search destinations..."
+            aria-label="Search destinations"
+        >
+    </section>
+
+    <section class="cards" id="destination-list">
+
+        <div class="card" data-name="Paris">
+            <h2>Paris</h2>
+            <p>Explore the beautiful city of Paris.</p>
+            <button class="book-btn" data-destination="Paris">
+                Book Now
+            </button>
+        </div>
+
+        <div class="card" data-name="Tokyo">
+            <h2>Tokyo</h2>
+            <p>Discover the culture and beauty of Tokyo.</p>
+            <button class="book-btn" data-destination="Tokyo">
+                Book Now
+            </button>
+        </div>
+
+        <div class="card" data-name="Dubai">
+            <h2>Dubai</h2>
+            <p>Experience the amazing city of Dubai.</p>
+            <button class="book-btn" data-destination="Dubai">
+                Book Now
+            </button>
+        </div>
+
+    </section>
+
+    <div id="message" role="status"></div>
+
+</main>
+
+<footer>
+    TravelTest | DevOps Automated Testing Project
+</footer>
+
+<script>
+    const searchInput = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+    const message = document.getElementById("message");
+
+    searchInput.addEventListener("input", function () {
+        const searchValue = searchInput.value.toLowerCase();
+
+        cards.forEach(function (card) {
+            const destination = card.dataset.name.toLowerCase();
+
+            card.style.display = destination.includes(searchValue)
+                ? "block"
+                : "none";
+        });
+    });
+
+    document.querySelectorAll(".book-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const destination = button.dataset.destination;
+
+            message.textContent = "Booking confirmed for " + destination + "!";
+            message.style.display = "block";
+        });
+    });
+</script>
+
+</body>
+</html>
