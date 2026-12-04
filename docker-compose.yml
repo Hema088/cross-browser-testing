@@ -1,7 +1,6 @@
 services:
   playwright-tests:
     build: .
-    container_name: cross-browser-testing
 
     init: true
     ipc: host
