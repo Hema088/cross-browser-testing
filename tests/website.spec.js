@@ -14,7 +14,7 @@ test('TC02 - Verify destination cards', async ({ page }) => {
 
     await page.goto('/');
 
-    await expect(page.locator('.card')).toHaveCount(4);
+    await expect(page.locator('.card')).toHaveCount(3);
 
     await expect(
         page.getByRole('heading', { name: 'Paris', exact: true })
